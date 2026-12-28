@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { FiMenu, FiX } from 'react-icons/fi'
 
 const links = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Certificates', 'Contact']
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
 
   useEffect(() => {
@@ -29,35 +27,21 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className="sticky top-3 z-20 flex justify-center px-3"
     >
-      <nav className="w-full rounded-3xl border border-ink/15 bg-paper/80 p-2 shadow-lg backdrop-blur md:w-auto">
-        <div className="flex items-center justify-between gap-4">
-          <a href="#top" className="px-3 font-extrabold text-accent">MS</a>
+      <nav className="flex max-w-full items-center gap-2 rounded-full border border-ink/15 bg-paper/80 p-2 shadow-lg backdrop-blur">
+        <a href="#top" className="shrink-0 px-3 font-extrabold text-accent">MS</a>
 
-          <ul className="hidden md:flex">
-            {links.map((l) => (
-              <li key={l}>
-                <a href={`#${l.toLowerCase()}`} className="relative block rounded-full px-3 py-2 text-sm transition-colors hover:text-accent">
-                  {active === l && (
-                    <motion.span layoutId="nav-highlight" className="absolute inset-0 rounded-full bg-ink/10" />
-                  )}
-                  <span className="relative">{l}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <button className="px-3 py-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-            {open ? <FiX size={22} /> : <FiMenu size={22} />}
-          </button>
-        </div>
-
-        {open && (
-          <ul className="flex flex-col gap-3 p-3 md:hidden">
-            {links.map((l) => (
-              <li key={l}><a href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a></li>
-            ))}
-          </ul>
-        )}
+        <ul className="flex min-w-0 overflow-x-auto [scrollbar-width:none]">
+          {links.map((l) => (
+            <li key={l} className="shrink-0">
+              <a href={`#${l.toLowerCase()}`} className="relative block rounded-full px-3 py-2 text-sm transition-colors hover:text-accent">
+                {active === l && (
+                  <motion.span layoutId="nav-highlight" className="absolute inset-0 rounded-full bg-ink/10" />
+                )}
+                <span className="relative">{l}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </motion.header>
   )
