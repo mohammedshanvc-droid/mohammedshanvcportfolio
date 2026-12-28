@@ -4,7 +4,7 @@ export const profile = {
   intro: 'I build web applications with Python, Django, FastAPI and React.',
   bio: 'BCA graduate from the University of Calicut, now training in Python Full Stack Development at HACA.',
   lookingFor: 'I am looking for internship and entry-level software developer roles.',
-  photo: '/profileblack.png',
+  photo: '/profile.png',
   resume: '/resume.pdf',
   email: 'mohammedshanvc@gmail.com',
   github: 'https://github.com/mohammedshanvc-droid',
@@ -49,6 +49,14 @@ export const projects = [
     image: '/vehicle-service.png',
     live: '',
     code: 'https://github.com/mohammedshanvc-droid/Vehicle-Service-Management-System',
+  },
+  {
+    title: 'DreamFurnish',
+    problem: 'A furniture store website where visitors browse collections of beds, sofas, wardrobes and chairs.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    image: '/dreamfurnish.png',
+    live: '',
+    code: 'https://github.com/mohammedshanvc-droid/DreamFurnish',
   },
   {
     title: 'Adidas India Homepage Clone',
